@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alfa Play — Histórias Infantis Personalizadas</title>
+  <meta name="description" content="Crie histórias infantis personalizadas: os responsáveis escolhem a idade, temas e personagens. Site rápido, acessível e responsivo." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="sistemastyle.css" />
+  <script defer src="scriptsistema.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Pular para conteúdo</a>
+
+  <header class="header" aria-label="Cabeçalho">
+    <div class="container wrap">
+      <div class="brand">
+        <a href="sistema.html"><img id="mascote" src="../src/perfil (1).png" alt="Mascote Alfa Play" loading="lazy" class="logo">
+        <span class="name">Alfa Play</span></a>
+      </div>
+
+      <nav class="primary" aria-label="Principal">
+        <a href="sistema.html">Inicio</a>
+        <a href="configurar.html">Criar Histórias</a>
+        <a href="responsavel.html">Painel Responsável</a>
+        <img id="profilePhoto" class="profile-photo" src="" alt="Foto do usuário" style="border-radius: 50%; width: 50px;">
+    <a href="#" id="btnLogout" class="btn ghost" style="margin-left: 10px;">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+    </a>
+      </nav>
+
+      <div class="actions">
+        <button id="themeBtn" class="btn ghost" aria-pressed="false" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i></button>
+        <a href="configurar.html"><button class="btn primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Criar agora</button></a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-label="Menu móvel">
+    <button class="btn ghost" id="closeDrawer" style="width:100%"><i class="fa-solid fa-xmark"></i> Fechar</button>
+    <nav style="margin-top:16px">
+      <a href="sistema.html">Inicio</a>
+      <a href="configurar.html">Criar Histórias</a>
+      <a href="responsavel.html">Painel Responsável</a>
+    </nav>
+  </aside>
+
+   <main>
+     <section id="config">
+       <div class="container grid grid-2">
+         <div class="card">
+           <div class="card-body">
+             <h2 class="section-title">Gerador de Histórias Mágicas</h2>
+             <p class="section-sub">Preencha os campos abaixo para criar uma história e um quiz com a ajuda da IA.</p>
+
+             <form id="storyForm" novalidate>
+                <div class="field">
+                    <label for="language">Idioma da história</label>
+                    <select id="language" class="input" required>
+                      <option value="Português" selected>Português</option>
+                      <option value="Inglês">Inglês</option>
+                      <option value="Espanhol">Espanhol</option>
+                    </select>
+                    <div class="hint">Incentive o aprendizado de novos idiomas!</div>
+                </div>
+
+               <div class="field">
+                 <label for="age">Idade da criança</label>
+                 <select id="age" class="input" required>
+                   <option value="" selected>Selecione…</option>
+                   <option value="3-4">3 a 4 anos</option>
+                   <option value="5-7">5 a 7 anos</option>
+                 </select>
+                 <div class="hint">O vocabulário se adapta à faixa etária.</div>
+               </div>
+
+               <div class="field">
+                 <label for="character">Personagem Principal</label>
+                 <input type="text" id="character" class="input" placeholder="Ex: um coelho corajoso" required>
+               </div>
+
+               <div class="field">
+                 <label for="purpose">Propósito da História (O que ensinar?)</label>
+                 <input type="text" id="purpose" class="input" placeholder="Ex: a importância de dividir" required>
+               </div>
+
+               <div class="field">
+                 <label for="setting">Onde a história se passa?</label>
+                 <input type="text" id="setting" class="input" placeholder="Ex: em uma floresta encantada" required>
+               </div>
+
+               <div class="actions">
+                 <button class="btn primary" type="submit" id="generateBtn"><i class="fa-solid fa-book-open"></i> Gerar história</button>
+               </div>
+
+               <p id="formError" class="hint" style="color: var(--danger); display:none; margin-top:8px"><i class="fa-solid fa-circle-exclamation"></i> Preencha todos os campos.</p>
+             </form>
+           </div>
+         </div>
+
+         <div class="card preview">
+           <div class="card-body">
+
+             <div id="initialState" class="initial-state-container">
+                 <img src="../src/meninoscomlivro.png" alt="Crianças lendo" class="initial-state-image">
+                 <h3>Sua aventura está prestes a começar!</h3>
+                 <p>Preencha os campos e clique em "Gerar história" para criar um mundo de imaginação.</p>
+             </div>
+
+             <div id="loading" class="loading-container hidden">
+                 <i class="fa-solid fa-wand-magic-sparkles fa-spin"></i>
+                 <p>Criando sua história...</p>
+             </div>
+
+             <div id="storybook" class="storybook-container hidden">
+                 <div class="book">
+                     <div id="coverPage" class="cover-page">
+                         <h2 id="coverTitle"></h2>
+                     </div>
+                     <div id="pageContent" class="page-content hidden"></div>
+                 </div>
+                 <div class="storybook-nav">
+                     <button id="prevPage" class="btn ghost">&lt; Anterior</button>
+                     <span id="pageIndicator"></span>
+                     <button id="nextPage" class="btn ghost">Próxima &gt;</button>
+                 </div>
+             </div>
+
+             <div id="quiz" class="quiz-container hidden">
+                 <h3>Quiz da História!</h3>
+                 <div id="quizContent"></div>
+                 <button id="submitQuiz" class="btn primary">Verificar Respostas</button>
+                 <div id="quizResult"></div>
+             </div>
+             
+           </div>
+         </div>
+         </div>
+     </section>
+   </main>
+
+    <footer>
+        <img src="../src/wave.svg" alt="">
+        <div id="footer_items">
+            <span id="copyright">
+                &copy; 2025 Alfa Play. Todos os direitos reservados.
+            </span>
+        </div>
+    </footer>
+       <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script src="../script/VLIBRAS.js"></script>
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+    apiKey: "AIzaSyCZgCrYJNHik58L9GtPL33Ijcrj_Nf2p4E",
+    authDomain: "alfa-play2.firebaseapp.com",
+    projectId: "alfa-play2",
+    storageBucket: "alfa-play2.firebasestorage.app",
+    messagingSenderId: "1037372129176",
+    appId: "1:1037372129176:web:e90b6352eda5f71fd2f5ed",
+    measurementId: "G-VCQKRB9CGW"
+  };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const profilePhoto = document.getElementById("profilePhoto");
+    const profileName = document.getElementById("profileName");
+    const btnLogout = document.getElementById("btnLogout");
+
+    // Observa se o usuário está logado
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // Mostra foto e nome
+        if (user.photoURL) {
+          profilePhoto.src = user.photoURL;
+          profilePhoto.style.display = "block";
+        }
+        if (profileName) {
+            profileName.textContent = user.displayName || user.email;
+        }
+      } else {
+        // Se não tiver logado, manda de volta pro login
+        window.location.href = "login.html";
+      }
+    });
+
+    // Botão de logout
+    if(btnLogout) {
+        btnLogout.addEventListener("click", async () => {
+          await signOut(auth);
+          window.location.href = "login.html";
+        });
+    }
+</script>
+
+</body>
+</html>

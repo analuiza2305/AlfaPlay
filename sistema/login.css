@@ -1,0 +1,221 @@
+/* =====================
+   PÁGINA DE LOGIN REFEITA
+====================== */
+
+body {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #0f1222, #171a2b);
+}
+
+.login-page {
+    position: relative;
+    padding: 20px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-box {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fundo com efeito de bolhas */
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, #fff4, transparent 50%),
+                radial-gradient(circle at bottom right, #fff4, transparent 50%);
+    opacity: 0.6;
+    animation: floaty 12s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floaty {
+    0% { transform: scale(1.1) rotate(0deg); }
+    100% { transform: scale(1.1) rotate(360deg); }
+}
+
+.login-box h2 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+}
+
+.sub-text {
+    color: var(--muted);
+    font-size: 0.9em;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Abas */
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.tablink {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tablink.active {
+    color: var(--text);
+    border-bottom: 3px solid var(--text);
+    transform: translateY(2px);
+}
+
+/* Campos de input */
+.login-box form {
+    position: relative;
+    z-index: 1;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(105, 116, 209, 0.2);
+}
+
+body.dark .login-box input {
+    background: #1e2133;
+    color: var(--text);
+    border-color: rgba(255,255,255,0.1);
+}
+body.dark .login-box input:focus {
+    box-shadow: 0 0 0 3px rgba(42, 169, 197, 0.2);
+}
+
+
+/* Botões */
+.btn.primary {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px var(--ring);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px var(--ring);
+}
+
+/* Botões sociais */
+.social-login {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.social {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+
+.social:active {
+    transform: translateY(2px);
+}
+.social i {
+    margin-right: 8px;
+}
+.social.google { background: #db4437; }
+.social.facebook { background: #1877f2; }
+.social.microsoft { background: #00a2ed; }
+
+/* Checkbox e link */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+}
+.checkbox-container input {
+    width: auto;
+    margin: 0;
+}
+
+.link-azul {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.link-azul:hover {
+    color: var(--brand-2);
+    text-decoration: underline;
+}
+
+.signup-footer {
+    font-size: 0.9em;
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .social-login {
+        flex-direction: column;
+    }
+}
