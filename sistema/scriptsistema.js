@@ -93,7 +93,7 @@ if (drawer && menuBtn && closeDrawerBtn) {
       loadingDiv.classList.remove('hidden');
 
       try {
-        const response = await fetch('http://localhost:3000/generate-story', {
+        const response = await fetch('https://alfaplaybackend.onrender.com/generate-story', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ language, age, character, purpose, setting }),
@@ -382,3 +382,4 @@ if (drawer && menuBtn && closeDrawerBtn) {
     carregarFilhos();
   }
 });
+
